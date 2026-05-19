@@ -1,0 +1,86 @@
+{
+  "tool_name": "canvas",
+  "control_variable_name": "USE_CANVAS",
+  "control_variable_value": false,
+  "tool_description": "Draw and annotate on a persistent canvas displayed in the GUI. Supports shapes, text, freehand lines, and image export.",
+  "priority": "LOW",
+  "available_commands": [
+    {
+      "command": "draw",
+      "args": ["shape: str", "x: int", "y: int", "options: Optional[Dict]"],
+      "description": "Draw a shape at coordinates. Shapes: rect, circle, line, arrow, dot",
+      "format": "{\"tool\": \"canvas.draw\", \"args\": [\"rect\", 100, 100, {\"width\": 80, \"height\": 50, \"color\": \"#4fc3f7\", \"label\": \"Node\"}]}"
+    },
+    {
+      "command": "text",
+      "args": ["content: str", "x: int", "y: int", "options: Optional[Dict]"],
+      "description": "Write text at coordinates on the canvas",
+      "format": "{\"tool\": \"canvas.text\", \"args\": [\"Hello World\", 200, 150, {\"color\": \"#ffffff\", \"size\": 14}]}"
+    },
+    {
+      "command": "line",
+      "args": ["x1: int", "y1: int", "x2: int", "y2: int", "options: Optional[Dict]"],
+      "description": "Draw a line between two points",
+      "format": "{\"tool\": \"canvas.line\", \"args\": [50, 50, 200, 200, {\"color\": \"#aaaaaa\", \"width\": 2}]}"
+    },
+    {
+      "command": "clear",
+      "args": [],
+      "description": "Clear the entire canvas",
+      "format": "{\"tool\": \"canvas.clear\", \"args\": []}"
+    },
+    {
+      "command": "get",
+      "args": [],
+      "description": "Get a text description of all current canvas objects",
+      "format": "{\"tool\": \"canvas.get\", \"args\": []}"
+    },
+    {
+      "command": "delete",
+      "args": ["label: str"],
+      "description": "Delete a canvas object by its label",
+      "format": "{\"tool\": \"canvas.delete\", \"args\": [\"Node\"]}"
+    },
+    {
+      "command": "note",
+      "args": ["content: str", "x: int", "y: int", "options: Optional[Dict]"],
+      "description": "Place a sticky-note style annotation box",
+      "format": "{\"tool\": \"canvas.note\", \"args\": [\"Important!\", 300, 100, {\"color\": \"#ffe082\"}]}"
+    }
+  ],
+  "tool_usage_examples": [
+    "{\"tool\": \"canvas.draw\", \"args\": [\"rect\", 100, 80, {\"width\": 120, \"height\": 50, \"color\": \"#4fc3f7\", \"label\": \"Start\"}]}",
+    "{\"tool\": \"canvas.draw\", \"args\": [\"circle\", 300, 200, {\"radius\": 40, \"color\": \"#81c784\", \"label\": \"Process\"}]}",
+    "{\"tool\": \"canvas.line\", \"args\": [160, 105, 260, 105, {\"color\": \"#aaaaaa\", \"arrow\": true}]}",
+    "{\"tool\": \"canvas.text\", \"args\": [\"Step 1\", 130, 95, {\"color\": \"#ffffff\", \"size\": 11}]}",
+    "{\"tool\": \"canvas.note\", \"args\": [\"Review this section\", 400, 50, {\"color\": \"#ffe082\"}]}",
+    "{\"tool\": \"canvas.get\", \"args\": []}",
+    "{\"tool\": \"canvas.delete\", \"args\": [\"Start\"]}",
+    "{\"tool\": \"canvas.clear\", \"args\": []}"
+  ],
+  "tool_usage_guidance": [
+    "Use canvas to visualize ideas, diagrams, flowcharts, or mind maps",
+    "Coordinates start at (0,0) top-left; canvas is 700x500 by default",
+    "Always give shapes a label so they can be referenced later with delete",
+    "Use get to read current canvas state before making modifications",
+    "Use line with arrow:true to connect shapes for flowcharts",
+    "Colors accept hex strings like #4fc3f7 or CSS names like 'red'",
+    "Use clear when starting a completely new diagram",
+    "Use note for callouts, annotations, or sticky-note style comments",
+    "Combine rect/circle + line + text to build detailed diagrams"
+  ],
+  "cooldown_seconds": 0,
+  "timeout_seconds": 5,
+  "retry_on_failure": false,
+  "max_retries": 0,
+  "metadata": {
+    "category": "Creativity",
+    "display_name": "Canvas Drawing",
+    "gui_label": "Canvas",
+    "gui_icon": "",
+    "version": "1.0.0",
+    "requires_api": false,
+    "dependencies": [],
+    "notes": "Persistent in-GUI canvas. Agent can draw shapes, text, lines, and notes. GUI component renders the canvas in real time."
+  }
+}
